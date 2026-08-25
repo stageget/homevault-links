@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-itunes-app" content="app-id=6788636336">
+  <title>加入囤什麼</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, sans-serif;
+      background: #F5F5F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .icon { font-size: 56px; margin-bottom: 16px; }
+    h1 { font-size: 22px; font-weight: 700; color: #1A1A1A; margin-bottom: 8px; }
+    p { font-size: 15px; color: #888; margin-bottom: 32px; line-height: 1.5; }
+    .btn {
+      display: inline-block;
+      background: #5B9A6E;
+      color: white;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">📦</div>
+    <h1>正在開啟囤什麼…</h1>
+    <p>如果 App 沒有自動開啟，<br>請先安裝後再點一次連結</p>
+    <a class="btn" href="https://apps.apple.com/tw/app/%E5%9B%A4%E4%BB%80%E9%BA%BC/id6788636336">
+      前往 App Store
+    </a>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search)
+    const code = params.get('code') || ''
+    if (code) {
+      window.location = 'homevault://join?code=' + code
+    }
+    setTimeout(() => {
+      window.location = 'https://apps.apple.com/tw/app/%E5%9B%A4%E4%BB%80%E9%BA%BC/id6788636336'
+    }, 3000)
+  </script>
+</body>
+</html>
