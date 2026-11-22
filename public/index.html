@@ -1,221 +1,565 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>囤什麼</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="囤什麼是 iPhone 家庭庫存 App：分空間記錄家裡有什麼、還剩多少、什麼時候到期。用完自動進購物清單，全家一起即時同步。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-  :root {
-    --green: #5B9A6E;
-    --green-light: #EBF4EF;
-    --orange: #C08060;
-    --bg: #F4F7F5;
-    --surface: #FFFFFF;
-    --text: #1A1A1A;
-    --text-sec: #6B7B72;
-    --border: #E0EBE4;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141A16;
-      --surface: #1E2720;
-      --text: #F0F5F2;
-      --text-sec: #8FA898;
-      --border: #2A3830;
-      --green-light: #1E2F24;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141A16;
-    --surface: #1E2720;
-    --text: #F0F5F2;
-    --text-sec: #8FA898;
-    --border: #2A3830;
-    --green-light: #1E2F24;
-  }
+:root{
+  --bg:#F2F5F1;
+  --surface:#FFFFFF;
+  --sunk:#E6ECE7;
+  --ink:#15302A;
+  --muted:#5A6B64;
+  --line:#D5DED8;
+  --accent:#1F7A5C;
+  --accent-ink:#FFFFFF;
+  --tape:#F2D24B;
+  --tape-ink:#1C1A0E;
+  --ok:#2E9461; --warn:#C9741F; --bad:#CF432D;
+  --note:#FFF6C9;  --note-ink:#3B3418;
+  --f-display:"LXGW WenKai TC","Noto Serif TC","PingFang TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1613;--surface:#16211D;--sunk:#1C2925;--ink:#E6EFEA;--muted:#95A8A0;--line:#27362F;
+  --accent:#4CC293;--accent-ink:#06231A;--tape:#E8C640;--tape-ink:#1C1A0E;
+  --ok:#4FC48A;--warn:#E8A04F;--bad:#F0705A;--note:#3A3520;--note-ink:#F3E9B8;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1613;--surface:#16211D;--sunk:#1C2925;--ink:#E6EFEA;--muted:#95A8A0;--line:#27362F;
+  --accent:#4CC293;--accent-ink:#06231A;--tape:#E8C640;--tape-ink:#1C1A0E;
+  --ok:#4FC48A;--warn:#E8A04F;--bad:#F0705A;--note:#3A3520;--note-ink:#F3E9B8;color-scheme:dark}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;margin:0;line-height:1.3}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px}
+.lead{color:var(--muted);font-size:17px;max-width:34em}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-  body {
-    font-family: 'Noto Sans TC', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+.tape{align-self:flex-start;display:inline-block;background:var(--tape);color:var(--tape-ink);font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.14em;padding:3px 10px 3px 12px;transform:rotate(-1.5deg);
+  clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)}
 
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 72px 24px 56px;
-    max-width: 540px;
-    width: 100%;
-  }
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:20px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-size:19px;font-weight:700}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 20px;font-size:15px;border:1.5px solid var(--ink);transition:background .15s,transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:7px 14px;font-size:14px}
+.apple{width:16px;height:16px;fill:currentColor}
+@media (max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
 
-  .app-icon {
-    width: 100px;
-    height: 100px;
-    border-radius: 24px;
-    background: linear-gradient(145deg, #EBF4EF, #D4EBD9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 52px;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 20px rgba(91,154,110,0.18);
-  }
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding-block:56px 72px}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.2}
+.hero h1 s{text-decoration-color:var(--bad);text-decoration-thickness:3px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 28px;margin:0;padding-top:6px;border-top:1px dashed var(--line)}
+.facts dt{font-size:12px;color:var(--muted);order:2}
+.facts div{display:flex;flex-direction:column}
+.facts dd{margin:0;font-family:var(--f-display);font-size:20px;font-weight:700}
+@media (max-width:920px){.hero{grid-template-columns:1fr;padding-block:36px 56px}}
 
-  .app-name {
-    font-family: 'Noto Serif TC', serif;
-    font-size: 40px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: 0.04em;
-    margin-bottom: 12px;
-  }
+.demo{position:relative;display:flex;justify-content:center;gap:0;min-width:0;padding-right:150px}
+.phone{width:100%;max-width:330px;background:var(--surface);border:1.5px solid var(--ink);border-radius:38px;padding:10px;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ink) 45%,transparent);position:relative;z-index:1}
+.screen{border-radius:29px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;height:560px}
+.notif{margin:10px 10px 0;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.45;box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}
+.notif .logo{width:22px;height:22px;border-radius:6px;font-size:12px;flex:none}
+.notif b{display:block;font-size:12px}
+.notif span{color:var(--muted)}
+.app-head{padding:12px 14px 8px;display:flex;flex-direction:column;gap:8px}
+.app-head h4{margin:0;font-family:var(--f-display);font-size:20px}
+.spaces{display:flex;gap:6px}
+.spaces button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;border-radius:10px;padding:5px 0;cursor:pointer}
+.spaces button small{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-left:3px}
+.spaces button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spaces button[aria-pressed="true"] small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.list{flex:1;overflow-y:auto;padding:4px 10px 10px;display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 9px;transition:opacity .25s,transform .25s}
+.row.gone{opacity:0;transform:translateX(30px)}
+.thumb{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#14241F}
+.row .nm{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.row .nm b{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm span{font-size:11px;color:var(--muted)}
+.d-ok{color:var(--ok)}.d-warn{color:var(--warn)}.d-bad{color:var(--bad);font-weight:700}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.qty button:active{transform:scale(.92)}
+.qty output{min-width:22px;text-align:center;font-family:var(--f-mono);font-size:14px;font-weight:600}
+.tabbar{display:flex;border-top:1px solid var(--line);background:var(--surface);font-size:11px;color:var(--muted)}
+.tabbar span{flex:1;text-align:center;padding:8px 0 10px}
+.tabbar span.on{color:var(--accent);font-weight:700}
 
-  .tagline {
-    font-size: 16px;
-    color: var(--text-sec);
-    line-height: 1.7;
-    max-width: 300px;
-  }
+.note{position:absolute;right:0;top:56px;width:190px;background:var(--note);color:var(--note-ink);padding:22px 16px 16px;border-radius:3px;transform:rotate(3deg);box-shadow:0 14px 28px -14px rgba(0,0,0,.4);z-index:2;font-family:var(--f-display)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bad);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+.note h4{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.note h4 small{font-family:var(--f-mono);font-size:11px;font-weight:400;opacity:.7}
+.note ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.note li label{display:flex;gap:8px;align-items:center;font-size:16px;cursor:pointer}
+.note input{accent-color:var(--accent);width:16px;height:16px}
+.note li.done label{text-decoration:line-through;opacity:.55}
+.note .sub{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;opacity:.6;margin:10px 0 4px;border-top:1px dashed currentColor;padding-top:8px}
+.note li.new{animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.demo-hint{position:absolute;left:0;bottom:-34px;font-size:14px;color:var(--muted)}
+@media (max-width:620px){
+  .demo{flex-direction:column;align-items:center;padding-right:0;gap:20px}
+  .note{position:relative;top:auto;right:auto;width:min(300px,100%);transform:rotate(-1.5deg)}
+  .demo-hint{position:static;text-align:center}
+}
 
-  .store-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 36px;
-    background: var(--text);
-    color: var(--bg);
-    padding: 14px 28px;
-    border-radius: 14px;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    transition: opacity 0.15s;
-  }
-  .store-btn:hover { opacity: 0.8; }
-  .store-btn svg { flex-shrink: 0; }
+section{padding-block:72px}
+.band{background:var(--surface);box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(-1px -100vmax);border-block:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
 
-  .features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    padding: 0 20px 72px;
-    max-width: 600px;
-    width: 100%;
-  }
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:n}
+.loop li{counter-increment:n;position:relative;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.loop li::before{content:counter(n,decimal-leading-zero);font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.loop li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);font-family:var(--f-mono);color:var(--muted);background:var(--surface);padding:0 2px;z-index:1}
+.loop b{font-family:var(--f-display);font-size:19px}
+.loop span{font-size:14px;color:var(--muted)}
+.loop li.key{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.loop li.key span,.loop li.key::before{color:color-mix(in srgb,var(--accent-ink) 80%,transparent)}
+.loop-foot{margin-top:18px;font-size:15px;color:var(--muted)}
+@media (max-width:900px){.loop{grid-template-columns:1fr 1fr}.loop li::after{display:none}}
+@media (max-width:480px){.loop{grid-template-columns:1fr}}
 
-  .feature {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{color:var(--muted);font-size:15px}
+.card .vis{height:96px;border-radius:12px;background:var(--sunk);display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;overflow:hidden;margin-bottom:6px}
+.chip{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.barcode{display:flex;flex-direction:column;align-items:center;gap:4px}
+.barcode i{display:block;width:150px;height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+.barcode span{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em}
+.mini-notif{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.45;max-width:220px}
+.mini-notif b{display:block}
+.avatars{display:flex}
+.avatars span{width:36px;height:36px;border-radius:50%;border:2px solid var(--sunk);display:grid;place-items:center;font-size:13px;font-weight:700;color:#14241F;margin-left:-8px}
+.avatars span:first-child{margin-left:0}
+.sync{font-family:var(--f-mono);font-size:11px;color:var(--ok);margin-left:10px}
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.overview div{background:var(--surface);border-radius:8px;padding:6px 8px;font-size:11px;line-height:1.3}
+.overview b{display:block;font-family:var(--f-mono);font-size:16px}
+@media (max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.feat{grid-template-columns:1fr}}
 
-  .feature-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--green-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-  }
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel p{color:var(--muted);font-size:15px}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:360px;font-size:14px}
+th,td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+.y{color:var(--ok);font-weight:700}.n{color:var(--muted)}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.seg{display:flex;background:var(--sunk);border-radius:9px;padding:2px}
+.seg button{border:0;background:none;font:inherit;font-size:13px;padding:3px 12px;border-radius:7px;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#chart{width:100%;height:auto;display:block}
+.sample{font-size:12px;color:var(--muted)}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
 
-  .feature-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.4;
-  }
+.faq{display:grid;grid-template-columns:260px 1fr;gap:40px}
+.faq-list{min-width:0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-family:var(--f-mono);font-size:22px;color:var(--muted);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--muted);font-size:15px;max-width:42em}
+.path{font-family:var(--f-mono);font-size:13px;background:var(--sunk);border-radius:6px;padding:1px 6px;color:var(--ink)}
+@media (max-width:820px){.faq{grid-template-columns:1fr;gap:8px}}
 
-  .feature-desc {
-    font-size: 12px;
-    color: var(--text-sec);
-    line-height: 1.6;
-  }
+.final{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--accent);color:var(--accent-ink);border-radius:24px;padding:44px}
+.final p{opacity:.85;margin-top:10px}
+.final .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.receipt{background:var(--surface);color:var(--ink);font-family:var(--f-mono);font-size:12px;padding:14px 16px;width:220px;transform:rotate(2deg);border-radius:2px;line-height:1.7;
+  -webkit-mask:radial-gradient(circle 5px at 50% 100%,transparent 98%,#000) 0 0/12px 100% repeat-x;mask:radial-gradient(circle 5px at 50% 100%,transparent 98%,#000) 0 0/12px 100% repeat-x;padding-bottom:22px}
+.receipt div{display:flex;justify-content:space-between}
+.receipt hr{border:0;border-top:1px dashed var(--line);margin:6px 0}
+@media (max-width:760px){.final{grid-template-columns:1fr;padding:28px}.receipt{transform:none}}
 
-  .divider {
-    width: 40px;
-    height: 2px;
-    background: var(--green);
-    border-radius: 2px;
-    margin: 0 auto 40px;
-    opacity: 0.4;
-  }
+footer{padding-block:48px 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer h4{margin:0 0 10px;color:var(--ink);font-size:14px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-family:var(--f-mono);font-size:12px}
+@media (max-width:640px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
 
-  footer {
-    padding: 24px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--text-sec);
-    border-top: 1px solid var(--border);
-    width: 100%;
-  }
-
-  @media (max-width: 480px) {
-    .features { grid-template-columns: 1fr 1fr; }
-    .app-name { font-size: 32px; }
-    .hero { padding: 56px 20px 40px; }
-  }
+.c1{background:#F6D6A8}.c2{background:#BFE3D0}.c3{background:#F5C2B8}.c4{background:#C9D8F2}.c5{background:#E3D9F5}.c6{background:#F2E6A0}
 </style>
 
-<div class="hero">
-  <div class="app-icon">🏠</div>
-  <h1 class="app-name">囤什麼</h1>
-  <p class="tagline">家庭庫存管理，掌握每樣物品的位置、數量與效期</p>
-  <a class="store-btn" href="https://apps.apple.com/tw/app/id6788636336" target="_blank">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-    </svg>
-    App Store 下載
-  </a>
-</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo">囤</span>囤什麼</a>
+    <nav aria-label="主選單">
+      <a href="#how">怎麼用</a>
+      <a href="#features">功能</a>
+      <a href="#family">家人共享</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6828239595" target="_blank" rel="noopener">
+      <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+      下載
+    </a>
+  </div>
+</header>
 
-<div class="divider"></div>
+<main class="wrap" id="top">
 
-<div class="features">
-  <div class="feature">
-    <div class="feature-icon">📦</div>
-    <div class="feature-title">庫存管理</div>
-    <div class="feature-desc">追蹤家中每樣物品的數量與儲存位置</div>
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="tape">家庭庫存 · iPhone</span>
+      <h1>別再買到<br>第三瓶<s>醬油</s>了</h1>
+      <p class="lead">囤什麼幫你記下家裡每個角落放了什麼、還剩幾個、哪天到期。東西用完自動列進購物清單，家人一起看同一份，逛賣場前打開看一眼就好。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6828239595" target="_blank" rel="noopener">
+          <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          在 App Store 免費下載
+        </a>
+        <a class="btn btn-ghost" href="#how">怎麼運作</a>
+      </div>
+      <dl class="facts">
+        <div><dt>價格</dt><dd>免費</dd></div>
+        <div><dt>登入方式</dt><dd>Apple・Google・Email</dd></div>
+        <div><dt>家人同步</dt><dd>即時</dd></div>
+      </dl>
+    </div>
+
+    <div class="demo" aria-label="囤什麼互動示範">
+      <div class="phone">
+        <div class="screen">
+          <div class="notif" id="notif" aria-live="polite">
+            <span class="logo">囤</span>
+            <div><b>囤什麼</b><span id="notif-text">優格明天到期，記得先吃掉</span></div>
+          </div>
+          <div class="app-head">
+            <h4>我家</h4>
+            <div class="spaces" id="spaces" role="group" aria-label="切換空間"></div>
+          </div>
+          <div class="list" id="list"></div>
+          <div class="tabbar" aria-hidden="true"><span>總覽</span><span class="on">庫存</span><span>購物清單</span><span>統計</span></div>
+        </div>
+      </div>
+      <div class="note" aria-label="購物清單">
+        <h4>購物清單 <small id="shop-count">1 項</small></h4>
+        <ul id="shop"></ul>
+        <div class="sub">已買</div>
+        <ul id="bought"></ul>
+      </div>
+      <p class="demo-hint">按「−」把牛奶用完，看它跑去哪</p>
+    </div>
   </div>
-  <div class="feature">
-    <div class="feature-icon">⏰</div>
-    <div class="feature-title">效期提醒</div>
-    <div class="feature-desc">到期前自動通知，不再浪費食物</div>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">🛒</div>
-    <div class="feature-title">購物清單</div>
-    <div class="feature-desc">庫存不足自動加入，一鍵同步補貨</div>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">📷</div>
-    <div class="feature-title">條碼掃描</div>
-    <div class="feature-desc">掃描商品條碼快速建立庫存紀錄</div>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">👨‍👩‍👧</div>
-    <div class="feature-title">多人共享</div>
-    <div class="feature-desc">邀請家人加入，即時同步庫存狀態</div>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">🖼️</div>
-    <div class="feature-title">商品圖片</div>
-    <div class="feature-desc">為商品上傳照片，一目瞭然</div>
-  </div>
-</div>
+
+  <section id="how" class="band" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tape">怎麼用</span>
+        <h2 id="how-h">從買回家到用完，一路幫你記著</h2>
+        <p class="lead">囤什麼跟著東西在家裡的一生走一圈。你只需要在拿出來用的時候按一下減號。</p>
+      </div>
+      <ol class="loop">
+        <li><b>建空間</b><span>冰箱、廚房、儲藏室，照你家的樣子分</span></li>
+        <li><b>入庫建檔</b><span>輸入名稱、數量、效期，拍張照片，一眼認得是哪包</span></li>
+        <li><b>用掉就減一</b><span>數量隨手增減，家人那邊同步更新</span></li>
+        <li class="key"><b>歸零進清單</b><span>最後一個用完，自動加進購物清單</span></li>
+        <li><b>買完打勾</b><span>在賣場邊買邊勾，已買的另外收起來</span></li>
+      </ol>
+      <p class="loop-foot">中間只要有東西快過期，手機會先推播提醒你。</p>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="f-h">
+    <div class="sec-head">
+      <span class="tape">功能</span>
+      <h2 id="f-h">一個家的庫存，分得清清楚楚</h2>
+    </div>
+    <div class="feat">
+      <article class="card">
+        <div class="vis"><span class="chip on">冰箱</span><span class="chip">廚房</span><span class="chip">儲藏室</span><span class="chip">浴室</span></div>
+        <h3>多個空間分開管</h3>
+        <p>每個空間有自己的庫存。App 會記住你上次看的是哪一個，打開就在原地。</p>
+      </article>
+      <article class="card">
+        <div class="vis"><div class="barcode"><i></i><span>4710088432019</span></div></div>
+        <h3>條碼掃描＋商品照片</h3>
+        <p>掃條碼試著帶出商品名稱，查不到就自己補上。每筆都能拍照片、分類，在清單裡一看就認得。</p>
+      </article>
+      <article class="card">
+        <div class="vis"><div class="mini-notif"><b>鮮奶 3 天後到期</b>冰箱裡還有 1 瓶</div></div>
+        <h3>效期到期前推播</h3>
+        <p>填了效期的東西，快到期前會主動通知你，不用自己每天開冰箱檢查。</p>
+      </article>
+      <article class="card">
+        <div class="vis"><div class="avatars"><span class="c2">爸</span><span class="c3">媽</span><span class="c4">我</span></div><span class="sync">● 已同步</span></div>
+        <h3>全家共用一份庫存</h3>
+        <p>傳邀請連結給家人就能加入同一個空間。誰拿了什麼、誰買了什麼，大家馬上看到。</p>
+      </article>
+      <article class="card">
+        <div class="vis"><div class="overview"><div><b class="d-bad">1</b>已過期</div><div><b class="d-warn">3</b>即將到期</div><div><b>2</b>庫存不足</div></div></div>
+        <h3>首頁只看要處理的</h3>
+        <p>打開 App 先看到已過期、快到期和快用完的東西，其他正常的不會擠在畫面上。</p>
+      </article>
+      <article class="card">
+        <div class="vis" style="font-size:36px">🧾</div>
+        <h3>收據掃描入庫</h3>
+        <p>拍下收據或從相簿上傳，AI 自動辨識品項與數量，一次加入多筆庫存，不用一個一個打。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="family" class="band" aria-labelledby="fam-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tape">家人共享</span>
+        <h2 id="fam-h">大家一起記，管理員顧好名單</h2>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h3>兩種角色</h3>
+          <p>加入空間的每個人都能一起增減庫存、勾購物清單。建立空間的人是管理員，負責管成員：可以把別人升為管理員、降回一般成員，或把人移出空間。空間至少會留一位管理員，不會變成沒人管。</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th scope="col"></th><th scope="col">管理員</th><th scope="col">一般成員</th></tr></thead>
+              <tbody>
+                <tr><td>管理庫存與購物清單</td><td class="y">✓</td><td class="y">✓</td></tr>
+                <tr><td>看成員列表</td><td class="y">✓</td><td class="y">✓</td></tr>
+                <tr><td>升級、降級其他成員</td><td class="y">✓</td><td class="n">—</td></tr>
+                <tr><td>移除成員</td><td class="y">✓</td><td class="n">—</td></tr>
+                <tr><td>自己退出空間</td><td class="y">✓<small class="n" style="display:block;font-size:11px;font-weight:400">需還有其他管理員</small></td><td class="y">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="chart-head">
+            <h3>這週用了多少</h3>
+            <div class="seg" role="group" aria-label="統計區間">
+              <button type="button" data-r="day" aria-pressed="false">日</button>
+              <button type="button" data-r="week" aria-pressed="true">週</button>
+              <button type="button" data-r="month" aria-pressed="false">月</button>
+            </div>
+          </div>
+          <svg id="chart" viewBox="0 0 360 180" role="img" aria-label="出庫數量長條圖（示意資料）"></svg>
+          <p class="sample">示意資料。App 內依你的入庫、出庫紀錄產生。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="q-h">
+    <div class="faq">
+      <div class="sec-head" style="margin:0">
+        <span class="tape">FAQ</span>
+        <h2 id="q-h">常見問題</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>囤什麼要錢嗎？</summary>
+          <p>目前所有功能都免費。App 裡的首頁、庫存列表和購物清單會穿插少量橫幅廣告，用來支持開發。</p></details>
+        <details><summary>一定要登入嗎？</summary>
+          <p>需要登入，這樣家人加入同一個空間時才能分辨是誰、同步資料。可以用 Apple 帳號、Google 帳號登入，或用 Email 註冊一個帳號。</p></details>
+        <details><summary>家人要怎麼加入？</summary>
+          <p>在空間的成員管理裡產生邀請連結，用 LINE 或簡訊傳給家人，對方點開並登入後就會以一般成員加入，管理員之後可以把他升為管理員。</p></details>
+        <details><summary>掃條碼找不到商品怎麼辦？</summary>
+          <p>條碼資料來自公開的商品資料庫，台灣在地商品常常查不到名稱。這時直接輸入名稱、拍一張照片就好，建一次之後就不用再打。</p></details>
+        <details><summary>到期提醒會在什麼時候通知？</summary>
+          <p>效期快到時會發送推播。請確認 <span class="path">設定 → 通知 → 囤什麼</span> 有開啟，App 內的設定頁也可以單獨關閉提醒。</p></details>
+        <details><summary>家人用 Android 可以一起用嗎？</summary>
+          <p>目前囤什麼只有 iPhone 版。</p></details>
+        <details><summary>可以刪除我的帳號和資料嗎？</summary>
+          <p>可以。在 App 的設定頁可以申請刪除。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="下載">
+    <div class="final">
+      <div>
+        <h2>下次出門採買，先看一眼家裡</h2>
+        <p>免費下載，登入後從冰箱開始建第一個空間。</p>
+        <div class="cta-row" style="margin-top:22px">
+          <a class="btn" href="https://apps.apple.com/app/id6828239595" target="_blank" rel="noopener">
+            <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+            在 App Store 下載
+          </a>
+        </div>
+      </div>
+      <div class="receipt" aria-hidden="true">
+        <div><span>本週不用買</span><span></span></div><hr>
+        <div><span>醬油</span><span>×2 在家</span></div>
+        <div><span>衛生紙</span><span>×3 在家</span></div>
+        <div><span>泡麵</span><span>×5 在家</span></div><hr>
+        <div><b>省下</b><b>3 次重複購買</b></div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  © 2026 囤什麼・iOS 專屬
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><span class="logo">囤</span>囤什麼</a>
+      <p style="margin-top:12px;max-width:28em">記下家裡有什麼、剩多少、何時到期。iPhone 專屬。</p>
+    </div>
+    <div>
+      <h4>產品</h4>
+      <ul><li><a href="#how">怎麼用</a></li><li><a href="#features">功能</a></li><li><a href="#faq">常見問題</a></li><li><a href="https://apps.apple.com/app/id6828239595" target="_blank" rel="noopener">App Store</a></li></ul>
+    </div>
+    <div>
+      <h4>支援</h4>
+      <ul>
+        <li><a href="privacy.html">隱私權政策</a></li>
+      </ul>
+    </div>
+    <div class="copy">© 2026 囤什麼</div>
+  </div>
 </footer>
+
+<script>
+(function(){
+  var items = [
+    {s:"冰箱", n:"鮮奶", q:1, d:3, c:"c4"},
+    {s:"冰箱", n:"優格", q:2, d:1, c:"c5"},
+    {s:"冰箱", n:"雞蛋", q:6, d:9, c:"c1"},
+    {s:"冰箱", n:"豆腐", q:1, d:5, c:"c6"},
+    {s:"廚房", n:"醬油", q:2, d:240, c:"c3"},
+    {s:"廚房", n:"泡麵", q:5, d:120, c:"c1"},
+    {s:"廚房", n:"白米", q:1, d:60, c:"c6"},
+    {s:"儲藏室", n:"衛生紙", q:3, d:null, c:"c2"},
+    {s:"儲藏室", n:"洗碗精", q:1, d:null, c:"c4"},
+    {s:"儲藏室", n:"電池", q:4, d:null, c:"c5"}
+  ];
+  var shop = [{n:"垃圾袋", done:false}], bought = [{n:"咖啡豆"}];
+  var cur = "冰箱";
+  var $ = function(id){return document.getElementById(id);};
+  var today = new Date();
+
+  function expText(d){
+    if(d===null) return {t:"不需效期", k:""};
+    var dt = new Date(today.getTime()+d*864e5);
+    var md = (dt.getMonth()+1)+"/"+dt.getDate();
+    var rel = d===0?"今天到期":d===1?"明天到期":"還有 "+d+" 天";
+    return {t:"到期 "+md+" · "+rel, k: d<=2?"d-bad":d<=7?"d-warn":"d-ok"};
+  }
+  function renderSpaces(){
+    var box=$("spaces"); box.innerHTML="";
+    ["冰箱","廚房","儲藏室"].forEach(function(name){
+      var n=items.filter(function(i){return i.s===name&&i.q>0;}).length;
+      var b=document.createElement("button"); b.type="button";
+      b.setAttribute("aria-pressed",String(name===cur));
+      b.innerHTML=name+"<small>"+n+"</small>";
+      b.addEventListener("click",function(){cur=name;render();});
+      box.appendChild(b);
+    });
+  }
+  function renderList(){
+    var list=$("list"); list.innerHTML="";
+    items.filter(function(i){return i.s===cur&&i.q>0;})
+      .sort(function(a,b){return (a.d===null?1e9:a.d)-(b.d===null?1e9:b.d);})
+      .forEach(function(i){
+        var e=expText(i.d);
+        var r=document.createElement("div"); r.className="row";
+        r.innerHTML='<span class="thumb '+i.c+'">'+i.n.charAt(0)+'</span>'+
+          '<span class="nm"><b>'+i.n+'</b><span class="'+e.k+'">'+e.t+'</span></span>'+
+          '<span class="qty"><button type="button" aria-label="'+i.n+' 減一">−</button><output>'+i.q+'</output><button type="button" aria-label="'+i.n+' 加一">+</button></span>';
+        var bs=r.querySelectorAll("button");
+        bs[0].addEventListener("click",function(){
+          i.q--;
+          if(i.q<=0){
+            i.q=0; r.classList.add("gone");
+            if(!shop.some(function(x){return x.n===i.n;})) shop.unshift({n:i.n,done:false,fresh:true});
+            setTimeout(render,260);
+          } else render();
+        });
+        bs[1].addEventListener("click",function(){i.q++;render();});
+        list.appendChild(r);
+      });
+    if(!list.children.length){ list.innerHTML='<p style="text-align:center;color:var(--muted);font-size:13px;padding:24px 0">這個空間空空的，該去補貨了</p>'; }
+  }
+  function renderShop(){
+    var ul=$("shop"), bl=$("bought"); ul.innerHTML=""; bl.innerHTML="";
+    shop.forEach(function(x,idx){
+      var li=document.createElement("li"); if(x.fresh){li.className="new"; x.fresh=false;}
+      var id="shop-"+idx+"-"+x.n;
+      li.innerHTML='<label><input type="checkbox" id="'+id+'"> '+x.n+'</label>';
+      li.querySelector("input").addEventListener("change",function(){
+        shop=shop.filter(function(y){return y!==x;}); bought.unshift({n:x.n});
+        var it=items.find(function(y){return y.n===x.n;}); if(it){it.q=1;}
+        render();
+      });
+      ul.appendChild(li);
+    });
+    if(!shop.length) ul.innerHTML='<li style="font-size:14px;opacity:.6">都買齊了</li>';
+    bought.slice(0,3).forEach(function(x){
+      var li=document.createElement("li"); li.className="done";
+      li.innerHTML='<label><input type="checkbox" checked disabled> '+x.n+'</label>'; bl.appendChild(li);
+    });
+    $("shop-count").textContent=shop.length+" 項";
+  }
+  function renderNotif(){
+    var soon=items.filter(function(i){return i.q>0&&i.d!==null;}).sort(function(a,b){return a.d-b.d;})[0];
+    $("notif-text").textContent = soon ? soon.n+(soon.d<=1?(soon.d===0?"今天":"明天")+"到期，記得先用掉":" "+soon.d+" 天後到期") : "目前沒有快到期的東西";
+  }
+  function render(){renderSpaces();renderList();renderShop();renderNotif();}
+  render();
+
+  var sets={
+    day:{labels:["6時","9時","12時","15時","18時","21時"],vals:[1,3,2,1,5,2]},
+    week:{labels:["一","二","三","四","五","六","日"],vals:[4,2,5,3,6,9,7]},
+    month:{labels:["7月","8月","9月","10月"],vals:[28,34,25,31]}
+  };
+  var svg=$("chart"), NS="http://www.w3.org/2000/svg";
+  function draw(key){
+    var d=sets[key], W=360,H=180,L=30,R=8,T=12,B=28;
+    var max=Math.max.apply(null,d.vals); var step=max<=10?2:10; var top=Math.ceil(max/step)*step;
+    var y=function(v){return T+(H-T-B)*(1-v/top);};
+    svg.innerHTML="";
+    function add(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e;}
+    for(var v=0;v<=top;v+=step){
+      add("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":1});
+      add("text",{x:L-6,y:y(v)+4,"text-anchor":"end","font-size":10,fill:"var(--muted)","font-family":"JetBrains Mono, monospace"},v);
+    }
+    var n=d.vals.length, slot=(W-L-R)/n, bw=Math.min(28,slot*.55);
+    d.vals.forEach(function(v,i){
+      var x=L+slot*i+(slot-bw)/2, last=i===n-1;
+      add("rect",{x:x,y:y(v),width:bw,height:y(0)-y(v),rx:4,fill:last?"var(--accent)":"color-mix(in srgb, var(--accent) 35%, transparent)"});
+      add("text",{x:x+bw/2,y:H-10,"text-anchor":"middle","font-size":11,fill:"var(--muted)"},d.labels[i]);
+      if(last) add("text",{x:x+bw/2,y:y(v)-5,"text-anchor":"middle","font-size":11,"font-weight":600,fill:"var(--ink)","font-family":"JetBrains Mono, monospace"},v);
+    });
+  }
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".seg button").forEach(function(o){o.setAttribute("aria-pressed",String(o===b));});
+      draw(b.dataset.r);
+    });
+  });
+  draw("week");
+})();
+</script>
+
+</body></html>
