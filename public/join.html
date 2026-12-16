@@ -85,7 +85,7 @@
 
   <script>
     const params = new URLSearchParams(window.location.search)
-    const code = (params.get('code') || '').toUpperCase().trim()
+    const code = (params.get('c') || params.get('code') || '').toUpperCase().trim()
 
     if (code) {
       document.getElementById('title').textContent = '有人邀請你加入囤什麼+'
@@ -95,7 +95,7 @@
           <div class="invite-label">邀請碼</div>
           <div class="invite-code">${code}</div>
         </div>
-        <a class="btn btn-primary" href="homevaultplus://join?code=${code}" id="openBtn">開啟 App 加入</a>
+        <a class="btn btn-primary" href="homevaultplus://join?c=${code}" id="openBtn">開啟 App 加入</a>
         <a class="btn btn-secondary" href="https://apps.apple.com/tw/app/id6828239595" target="_blank">還沒有 App？前往下載</a>
       `
     } else {
