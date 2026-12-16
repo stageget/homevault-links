@@ -3,8 +3,8 @@
     "apps": [],
     "details": [
       {
-        "appID": "YHMB24Y7GM.com.brandon.homevault",
-        "paths": ["/join*"]
+        "appID": "YHMB24Y7GM.com.brandon.HomeVaultPlus",
+        "paths": ["/join"]
       }
     ]
   }

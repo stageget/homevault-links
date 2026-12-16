@@ -3,61 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="apple-itunes-app" content="app-id=6788636336">
-  <title>加入囤什麼</title>
+  <meta name="apple-itunes-app" content="app-id=6828239595">
+  <title>加入囤什麼+</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: -apple-system, sans-serif;
-      background: #F5F5F5;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F2F2F7;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
       padding: 24px;
     }
     .card {
       background: white;
-      border-radius: 20px;
-      padding: 40px 32px;
-      text-align: center;
+      border-radius: 24px;
+      padding: 40px 28px 36px;
       max-width: 360px;
       width: 100%;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+      text-align: center;
     }
-    .icon { font-size: 56px; margin-bottom: 16px; }
+    .icon {
+      width: 72px; height: 72px;
+      background: #EDF5F0;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+    }
     h1 { font-size: 22px; font-weight: 700; color: #1A1A1A; margin-bottom: 8px; }
-    p { font-size: 15px; color: #888; margin-bottom: 32px; line-height: 1.5; }
+    .subtitle { font-size: 15px; color: #888; margin-bottom: 28px; line-height: 1.5; }
+
+    .invite-box {
+      background: #EDF5F0;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+    .invite-label { font-size: 12px; color: #5B9A6E; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 10px; text-transform: uppercase; }
+    .invite-code {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #1A1A1A;
+      font-variant-numeric: tabular-nums;
+    }
+
     .btn {
-      display: inline-block;
-      background: #5B9A6E;
-      color: white;
+      display: block;
       text-decoration: none;
-      padding: 14px 32px;
+      padding: 16px;
       border-radius: 14px;
       font-size: 16px;
       font-weight: 600;
+      cursor: pointer;
+      border: none;
+      width: 100%;
     }
+    .btn-primary {
+      background: #5B9A6E;
+      color: white;
+      margin-bottom: 10px;
+    }
+    .btn-secondary {
+      background: #F2F2F7;
+      color: #5B9A6E;
+    }
+    .no-code { color: #888; font-size: 15px; line-height: 1.6; }
+    .no-code a { color: #5B9A6E; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="card">
+  <div class="card" id="main">
     <div class="icon">📦</div>
-    <h1>正在開啟囤什麼…</h1>
-    <p>如果 App 沒有自動開啟，<br>請先安裝後再點一次連結</p>
-    <a class="btn" href="https://apps.apple.com/tw/app/%E5%9B%A4%E4%BB%80%E9%BA%BC/id6788636336">
-      前往 App Store
-    </a>
+    <h1 id="title">正在讀取邀請…</h1>
+    <p class="subtitle" id="subtitle"></p>
+    <div id="content"></div>
   </div>
+
   <script>
     const params = new URLSearchParams(window.location.search)
-    const code = params.get('code') || ''
+    const code = (params.get('code') || '').toUpperCase().trim()
+
     if (code) {
-      window.location = 'homevault://join?code=' + code
+      document.getElementById('title').textContent = '有人邀請你加入囤什麼+'
+      document.getElementById('subtitle').textContent = '在 App 裡輸入邀請碼即可加入家人的空間'
+      document.getElementById('content').innerHTML = `
+        <div class="invite-box">
+          <div class="invite-label">邀請碼</div>
+          <div class="invite-code">${code}</div>
+        </div>
+        <a class="btn btn-primary" href="homevaultplus://join?code=${code}" id="openBtn">開啟 App 加入</a>
+        <a class="btn btn-secondary" href="https://apps.apple.com/tw/app/id6828239595" target="_blank">還沒有 App？前往下載</a>
+      `
+    } else {
+      document.getElementById('title').textContent = '連結似乎不完整'
+      document.getElementById('subtitle').textContent = ''
+      document.getElementById('content').innerHTML = `
+        <p class="no-code">請向邀請你的人重新索取連結，或直接告訴你的邀請碼，在 App 裡的「加入家人的空間」輸入即可。<br><br><a href="https://apps.apple.com/tw/app/id6828239595">下載囤什麼+ →</a></p>
+      `
     }
-    setTimeout(() => {
-      window.location = 'https://apps.apple.com/tw/app/%E5%9B%A4%E4%BB%80%E9%BA%BC/id6788636336'
-    }, 3000)
   </script>
 </body>
 </html>
